@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Sudoku</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="app-container">
+
+    <header class="header">
+        <div>
+            <h1>SMART SUDOKU</h1>
+            <p>Challenge Your Mind</p>
+        </div>
+        <button id="themeBtn" class="theme-btn">🌙</button>
+    </header>
+
+    <main class="game-layout">
+
+        <aside class="left-panel">
+            <h3>CONTROLS</h3>
+            <button id="undoBtn">↶ Undo</button>
+            <button id="redoBtn">↷ Redo</button>
+            <button id="hintBtn">💡 Hint</button>
+            <button id="checkBtn">✓ Check</button>
+            <button id="resetBtn">⟳ Reset</button>
+            <button id="newGameBtn">＋ New Game</button>
+            <button id="pauseBtn">Ⅱ Pause</button>
+        </aside>
+
+        <section class="game-panel">
+            <div class="board-heading">
+                <h2>Sudoku Board</h2>
+                <span id="gameMessage">Let's Play!</span>
+            </div>
+
+            <div id="sudokuBoard" class="sudoku-board"></div>
+            <div id="numberPad" class="number-pad"></div>
+        </section>
+
+        <aside class="right-panel">
+            <h3>GAME STATUS</h3>
+
+            <div class="status-card">
+                <span>TIME</span>
+                <h2 id="timer">00:00</h2>
+            </div>
+
+            <div class="status-card">
+                <span>SCORE</span>
+                <h2 id="score">0</h2>
+            </div>
+
+            <div class="status-card">
+                <span>MISTAKES</span>
+                <h2 id="mistakes">0</h2>
+            </div>
+
+            <div class="status-card">
+                <span>BEST TIME</span>
+                <h2 id="bestTime">--:--</h2>
+            </div>
+
+            <div class="difficulty-box">
+                <label for="difficulty">DIFFICULTY</label>
+                <select id="difficulty">
+                    <option>Easy</option>
+                    <option>Medium</option>
+                    <option>Hard</option>
+                </select>
+            </div>
+        </aside>
+
+    </main>
+
+    <section class="extra-dashboard">
+
+        <div class="extra-card">
+            <h3>🔥 Daily Streak</h3>
+            <h2 id="currentStreak">0 Days</h2>
+            <p>Longest streak: <span id="longestStreak">0</span> days</p>
+        </div>
+
+        <div class="extra-card">
+            <h3>🏆 Statistics</h3>
+            <h2 id="totalGames">0</h2>
+            <p>Completed Games</p>
+        </div>
+
+        <div class="extra-card">
+            <h3>📜 Game History</h3>
+            <div id="gameHistory">
+                <p>No games completed yet.</p>
+            </div>
+        </div>
+
+    </section>
+
+    <div id="winPopup" class="popup-overlay">
+        <div class="popup-card">
+            <div class="trophy">🏆</div>
+            <h2>Congratulations!</h2>
+            <p>You completed the Sudoku!</p>
+            <p>Time: <strong id="finalTime">00:00</strong></p>
+            <button id="playAgainBtn">Play Again</button>
+        </div>
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
