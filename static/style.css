@@ -1,0 +1,543 @@
+
+/* ==============================
+   SMART SUDOKU - MAIN THEME
+================================ */
+
+:root {
+    --background: #F0EAFB;
+    --card: #FFFFFF;
+    --board: #FFFFFF;
+    --cell: #FFFFFF;
+    --given-cell: #EDE6F7;
+    --selected: #E4D8F5;
+
+    --primary: #8064A8;
+    --primary-hover: #6E538F;
+    --primary-text: #FFFFFF;
+
+    --text: #49365F;
+    --muted-text: #8A7B9F;
+    --border: #DDD2ED;
+
+    --correct: #DCF3E8;
+    --incorrect: #FCE0E3;
+}
+
+
+/* DARK MODE */
+
+body.dark-mode {
+    --background: #1D1930;
+    --card: #2B2540;
+    --board: #2B2540;
+    --cell: #342B45;
+    --given-cell: #413653;
+    --selected: #51416F;
+
+    --primary: #B49AD8;
+    --primary-hover: #C4ACE5;
+    --primary-text: #241B32;
+
+    --text: #F5F0FC;
+    --muted-text: #C1B3D4;
+    --border: #49405E;
+
+    --correct: #28513F;
+    --incorrect: #65313C;
+}
+
+
+/* GLOBAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    transition: background 0.3s, color 0.3s;
+}
+
+button,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* MAIN CONTAINER */
+
+.app-container {
+    width: 100%;
+    max-width: 1450px;
+    margin: auto;
+    padding: 25px 30px;
+}
+
+
+/* HEADER */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.header h1 {
+    font-size: 27px;
+    letter-spacing: 2px;
+    color: var(--text);
+    font-weight: 800;
+}
+
+.header p {
+    color: var(--muted-text);
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.theme-btn {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 19px;
+}
+
+
+/* HORIZONTAL GAME LAYOUT */
+
+.game-layout {
+    display: grid;
+    grid-template-columns: 155px minmax(400px, 1fr) 175px;
+    gap: 22px;
+    align-items: stretch;
+}
+
+
+/* PANELS */
+
+.left-panel,
+.game-panel,
+.right-panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 20px;
+    box-shadow: 0 5px 18px rgba(73, 54, 95, 0.05);
+}
+
+.left-panel h3,
+.right-panel h3 {
+    font-size: 12px;
+    letter-spacing: 1.2px;
+    margin-bottom: 20px;
+}
+
+
+/* LEFT CONTROLS */
+
+.left-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.left-panel button {
+    width: 100%;
+    min-height: 39px;
+    border: none;
+    border-radius: 9px;
+    background: var(--primary);
+    color: var(--primary-text);
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.left-panel button:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+
+/* CENTRE GAME PANEL */
+
+.game-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+}
+
+.board-heading {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 17px;
+}
+
+.board-heading h2 {
+    font-size: 19px;
+}
+
+#gameMessage {
+    color: var(--muted-text);
+    font-size: 12px;
+}
+
+
+/* SUDOKU BOARD */
+
+.sudoku-board {
+    width: min(100%, 465px);
+    aspect-ratio: 1 / 1;
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(9, 1fr);
+    background: var(--board);
+    border: 2px solid var(--primary);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+
+/* INDIVIDUAL CELLS */
+
+.sudoku-cell {
+    min-width: 0;
+    min-height: 0;
+    border: 0.5px solid var(--border);
+    background: var(--cell);
+    color: var(--text);
+    font-size: clamp(13px, 2vw, 20px);
+    font-weight: 500;
+    text-align: center;
+    outline: none;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+}
+
+.sudoku-cell.given {
+    background: var(--given-cell);
+    font-weight: 700;
+}
+
+.sudoku-cell.selected {
+    background: var(--selected);
+}
+
+.sudoku-cell.correct {
+    background: var(--correct);
+}
+
+.sudoku-cell.incorrect {
+    background: var(--incorrect);
+    color: #D64C60;
+}
+
+
+/* 3x3 GRID BORDERS */
+
+.sudoku-cell:nth-child(3n) {
+    border-right: 2px solid var(--primary);
+}
+
+.sudoku-cell:nth-child(9n) {
+    border-right: none;
+}
+
+.sudoku-cell:nth-child(n+19):nth-child(-n+27),
+.sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+    border-bottom: 2px solid var(--primary);
+}
+
+
+/* NUMBER BUTTONS */
+
+.number-pad {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 19px;
+}
+
+.number-btn {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--given-cell);
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.number-btn:hover,
+.number-btn.active {
+    background: var(--primary);
+    color: var(--primary-text);
+}
+
+
+/* RIGHT STATUS PANEL */
+
+.right-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.status-card {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 11px;
+}
+
+.status-card span {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted-text);
+    letter-spacing: 1px;
+}
+
+.status-card h2 {
+    font-size: 23px;
+    margin-top: 6px;
+    font-weight: 700;
+}
+
+
+/* DIFFICULTY SELECTOR */
+
+.difficulty-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.difficulty-box label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.difficulty-box select {
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--text);
+    outline: none;
+}
+
+
+/* EXTRA DASHBOARD */
+
+.extra-dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.5fr;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.extra-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 5px 18px rgba(73, 54, 95, 0.05);
+}
+
+.extra-card h3 {
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.extra-card h2 {
+    font-size: 25px;
+    margin-bottom: 6px;
+}
+
+.extra-card p {
+    color: var(--muted-text);
+    font-size: 12px;
+}
+
+
+/* GAME HISTORY */
+
+#gameHistory {
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+
+/* WIN POPUP */
+
+.popup-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(25, 18, 38, 0.55);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.popup-overlay.show {
+    display: flex;
+}
+
+.popup-card {
+    width: 100%;
+    max-width: 380px;
+    background: var(--card);
+    color: var(--text);
+    border-radius: 20px;
+    padding: 35px 25px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+    animation: popupAppear 0.3s ease;
+}
+
+.trophy {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.popup-card h2 {
+    margin-bottom: 12px;
+    font-size: 24px;
+}
+
+.popup-card p {
+    margin: 9px 0;
+    color: var(--muted-text);
+}
+
+.popup-card button {
+    margin-top: 18px;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 9px;
+    background: var(--primary);
+    color: var(--primary-text);
+    font-weight: 700;
+}
+
+@keyframes popupAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+    .game-layout {
+        grid-template-columns: 135px minmax(300px, 1fr);
+    }
+
+    .right-panel {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .right-panel h3,
+    .difficulty-box {
+        grid-column: 1 / -1;
+    }
+
+    .extra-dashboard {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .extra-card:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 650px) {
+    .app-container {
+        padding: 15px 10px;
+    }
+
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .left-panel {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .left-panel h3 {
+        grid-column: 1 / -1;
+        margin-bottom: 3px;
+    }
+
+    .right-panel {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .extra-dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .extra-card:last-child {
+        grid-column: auto;
+    }
+
+    .sudoku-board {
+        width: 100%;
+    }
+
+    .number-pad {
+        gap: 7px;
+    }
+
+    .number-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+    .board-heading h2 {
+        font-size: 16px;
+    }
+}
