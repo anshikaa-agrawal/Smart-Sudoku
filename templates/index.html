@@ -11,6 +11,7 @@
 
 <div class="app-container">
 
+    <!-- HEADER -->
     <header class="header">
         <div>
             <h1>SMART SUDOKU</h1>
@@ -19,20 +20,24 @@
         <button id="themeBtn" class="theme-btn">🌙</button>
     </header>
 
+    <!-- MAIN GAME LAYOUT -->
     <main class="game-layout">
 
+        <!-- LEFT CONTROLS -->
         <aside class="left-panel">
             <h3>CONTROLS</h3>
+
+            <button id="instructionsBtn">📖 How to Play</button>
             <button id="undoBtn">↶ Undo</button>
             <button id="redoBtn">↷ Redo</button>
             <button id="hintBtn">💡 Hint</button>
-            <button id="instructionsBtn">📖 How to Play</button>
             <button id="checkBtn">✓ Check</button>
             <button id="resetBtn">⟳ Reset</button>
             <button id="newGameBtn">＋ New Game</button>
             <button id="pauseBtn">Ⅱ Pause</button>
         </aside>
 
+        <!-- SUDOKU BOARD -->
         <section class="game-panel">
             <div class="board-heading">
                 <h2>Sudoku Board</h2>
@@ -43,6 +48,7 @@
             <div id="numberPad" class="number-pad"></div>
         </section>
 
+        <!-- RIGHT GAME STATUS -->
         <aside class="right-panel">
             <h3>GAME STATUS</h3>
 
@@ -78,6 +84,7 @@
 
     </main>
 
+    <!-- EXTRA DASHBOARD -->
     <section class="extra-dashboard">
 
         <div class="extra-card">
