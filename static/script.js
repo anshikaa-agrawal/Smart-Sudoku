@@ -988,3 +988,27 @@ updateHistory();
 displayStreak();
 
 newGame();
+
+
+/* HOW TO PLAY BUTTON CONNECTIONS */
+
+const instructionsPopup = document.getElementById("instructionsPopup");
+
+document.getElementById("instructionsBtn").addEventListener("click", () => {
+    instructionsPopup.classList.add("show");
+});
+
+document.getElementById("closeInstructions").addEventListener("click", () => {
+    instructionsPopup.classList.remove("show");
+});
+
+document.getElementById("gotItBtn").addEventListener("click", () => {
+    instructionsPopup.classList.remove("show");
+});
+
+// Close popup when clicking outside the card
+instructionsPopup.addEventListener("click", (event) => {
+    if (event.target === instructionsPopup) {
+        instructionsPopup.classList.remove("show");
+    }
+});
