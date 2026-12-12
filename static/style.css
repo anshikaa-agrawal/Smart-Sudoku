@@ -537,7 +537,7 @@ button {
         height: 36px;
     }
 
-
+}
 
 /* HOW TO PLAY - SOLID POPUP FIX */
 
@@ -563,7 +563,6 @@ button {
     max-height: 85vh;
     overflow-y: auto;
 
-    /* Force a completely solid background */
     background-color: #FFFFFF !important;
     color: #49365F !important;
     opacity: 1 !important;
@@ -574,14 +573,10 @@ button {
     box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
 }
 
-#instructionsPopup .instructions-card * {
-    opacity: 1;
-}
-
 #instructionsPopup .instructions-card h2 {
+    color: #49365F;
     font-size: 24px;
     margin-bottom: 8px;
-    color: #49365F;
 }
 
 #instructionsPopup .instructions-subtitle {
@@ -650,8 +645,5 @@ body.dark-mode #instructionsPopup .instructions-card h3 {
     #instructionsPopup .instructions-card {
         padding: 25px 20px;
         max-height: 88vh;
-    }
-}
-
     }
 }
