@@ -537,21 +537,29 @@ button {
         height: 36px;
     }
 
-   
-/* HOW TO PLAY POPUP */
+
+/* ==========================================
+   HOW TO PLAY POPUP
+========================================== */
 
 .instructions-card {
     position: relative;
+    z-index: 1001;
     width: 100%;
     max-width: 520px;
     max-height: 85vh;
     overflow-y: auto;
-    background: var(--card);
+
+    /* Solid background */
+    background-color: var(--card) !important;
     color: var(--text);
+    opacity: 1;
+
     border: 1px solid var(--border);
     border-radius: 20px;
     padding: 30px;
     box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+
     animation: popupAppear 0.3s ease;
 }
 
@@ -611,7 +619,10 @@ button {
     background: var(--primary-hover);
 }
 
-    .board-heading h2 {
-        font-size: 16px;
+/* Small screen support */
+@media (max-width: 650px) {
+    .instructions-card {
+        padding: 25px 20px;
+        max-height: 88vh;
     }
 }
