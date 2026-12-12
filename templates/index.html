@@ -26,6 +26,7 @@
             <button id="undoBtn">↶ Undo</button>
             <button id="redoBtn">↷ Redo</button>
             <button id="hintBtn">💡 Hint</button>
+            <button id="instructionsBtn">📖 How to Play</button>
             <button id="checkBtn">✓ Check</button>
             <button id="resetBtn">⟳ Reset</button>
             <button id="newGameBtn">＋ New Game</button>
@@ -100,6 +101,52 @@
 
     </section>
 
+    <!-- HOW TO PLAY POPUP -->
+    <div id="instructionsPopup" class="popup-overlay">
+        <div class="instructions-card">
+
+            <button id="closeInstructions" class="close-instructions">✕</button>
+
+            <h2>📖 How to Play</h2>
+            <p class="instructions-subtitle">
+                Learn the rules of Smart Sudoku
+            </p>
+
+            <h3>🎯 Objective</h3>
+            <p>Fill the 9×9 grid with numbers from 1 to 9.</p>
+
+            <h3>📌 Basic Rules</h3>
+            <ul>
+                <li>Each row must contain numbers 1–9 without repetition.</li>
+                <li>Each column must contain numbers 1–9 without repetition.</li>
+                <li>Each 3×3 box must contain numbers 1–9 without repetition.</li>
+                <li>Pre-filled numbers cannot be changed.</li>
+            </ul>
+
+            <h3>🎮 How to Play</h3>
+            <ol>
+                <li>Select an empty cell on the Sudoku board.</li>
+                <li>Choose a number from 1 to 9.</li>
+                <li>You can also use your keyboard to enter numbers.</li>
+                <li>Use Hint if you need help.</li>
+                <li>Complete the puzzle to win!</li>
+            </ol>
+
+            <h3>✨ Game Controls</h3>
+            <ul>
+                <li><b>Undo / Redo:</b> Reverse or restore a move.</li>
+                <li><b>Check:</b> Check your current answers.</li>
+                <li><b>Reset:</b> Restart the current puzzle.</li>
+                <li><b>Pause:</b> Pause or resume the timer.</li>
+                <li><b>New Game:</b> Generate a new puzzle.</li>
+            </ul>
+
+            <button id="gotItBtn" class="got-it-btn">Got it!</button>
+
+        </div>
+    </div>
+
+    <!-- WIN POPUP -->
     <div id="winPopup" class="popup-overlay">
         <div class="popup-card">
             <div class="trophy">🏆</div>
