@@ -538,91 +538,120 @@ button {
     }
 
 
-/* ==========================================
-   HOW TO PLAY POPUP
-========================================== */
 
-.instructions-card {
+/* HOW TO PLAY - SOLID POPUP FIX */
+
+#instructionsPopup {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(25, 18, 38, 0.65);
+    z-index: 9999;
+}
+
+#instructionsPopup.show {
+    display: flex !important;
+}
+
+#instructionsPopup .instructions-card {
     position: relative;
-    z-index: 1001;
     width: 100%;
     max-width: 520px;
     max-height: 85vh;
     overflow-y: auto;
 
-    /* Solid background */
-    background-color: var(--card) !important;
-    color: var(--text);
-    opacity: 1;
+    /* Force a completely solid background */
+    background-color: #FFFFFF !important;
+    color: #49365F !important;
+    opacity: 1 !important;
 
-    border: 1px solid var(--border);
+    border: 1px solid #DDD2ED;
     border-radius: 20px;
     padding: 30px;
-    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
-
-    animation: popupAppear 0.3s ease;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
 }
 
-.instructions-card h2 {
+#instructionsPopup .instructions-card * {
+    opacity: 1;
+}
+
+#instructionsPopup .instructions-card h2 {
     font-size: 24px;
     margin-bottom: 8px;
+    color: #49365F;
 }
 
-.instructions-subtitle {
-    color: var(--muted-text);
-    font-size: 13px;
+#instructionsPopup .instructions-subtitle {
+    color: #8A7B9F;
     margin-bottom: 22px;
 }
 
-.instructions-card h3 {
-    color: var(--primary);
+#instructionsPopup .instructions-card h3 {
+    color: #8064A8;
     font-size: 15px;
     margin: 18px 0 8px;
 }
 
-.instructions-card p,
-.instructions-card li {
+#instructionsPopup .instructions-card p,
+#instructionsPopup .instructions-card li {
     font-size: 13px;
     line-height: 1.7;
 }
 
-.instructions-card ul,
-.instructions-card ol {
+#instructionsPopup .instructions-card ul,
+#instructionsPopup .instructions-card ol {
     padding-left: 22px;
 }
 
-.close-instructions {
+#instructionsPopup .close-instructions {
     position: absolute;
     top: 15px;
     right: 15px;
     border: none;
     background: transparent;
-    color: var(--text);
+    color: #49365F;
     font-size: 20px;
     cursor: pointer;
 }
 
-.got-it-btn {
+#instructionsPopup .got-it-btn {
     display: block;
     width: 100%;
     margin-top: 22px;
     padding: 12px;
     border: none;
     border-radius: 9px;
-    background: var(--primary);
-    color: var(--primary-text);
+    background: #8064A8;
+    color: #FFFFFF;
     font-weight: bold;
     cursor: pointer;
 }
 
-.got-it-btn:hover {
-    background: var(--primary-hover);
+/* Dark mode */
+body.dark-mode #instructionsPopup .instructions-card {
+    background-color: #2B2540 !important;
+    color: #F5F0FC !important;
+    border-color: #49405E;
 }
 
-/* Small screen support */
+body.dark-mode #instructionsPopup .instructions-card h2,
+body.dark-mode #instructionsPopup .close-instructions {
+    color: #F5F0FC;
+}
+
+body.dark-mode #instructionsPopup .instructions-card h3 {
+    color: #B49AD8;
+}
+
 @media (max-width: 650px) {
-    .instructions-card {
+    #instructionsPopup .instructions-card {
         padding: 25px 20px;
         max-height: 88vh;
+    }
+}
+
     }
 }
