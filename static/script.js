@@ -990,25 +990,47 @@ displayStreak();
 newGame();
 
 
-/* HOW TO PLAY BUTTON CONNECTIONS */
+/* ==========================================
+   HOW TO PLAY BUTTON CONNECTIONS
+========================================== */
 
-const instructionsPopup = document.getElementById("instructionsPopup");
+const instructionsPopup =
+    document.getElementById("instructionsPopup");
 
-document.getElementById("instructionsBtn").addEventListener("click", () => {
+const instructionsBtn =
+    document.getElementById("instructionsBtn");
+
+const closeInstructions =
+    document.getElementById("closeInstructions");
+
+const gotItBtn =
+    document.getElementById("gotItBtn");
+
+// Open instructions
+instructionsBtn.addEventListener("click", () => {
     instructionsPopup.classList.add("show");
 });
 
-document.getElementById("closeInstructions").addEventListener("click", () => {
+// Close using X button
+closeInstructions.addEventListener("click", () => {
     instructionsPopup.classList.remove("show");
 });
 
-document.getElementById("gotItBtn").addEventListener("click", () => {
+// Close using Got it button
+gotItBtn.addEventListener("click", () => {
     instructionsPopup.classList.remove("show");
 });
 
-// Close popup when clicking outside the card
+// Close by clicking outside the popup
 instructionsPopup.addEventListener("click", (event) => {
     if (event.target === instructionsPopup) {
+        instructionsPopup.classList.remove("show");
+    }
+});
+
+// Close using Escape key
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
         instructionsPopup.classList.remove("show");
     }
 });
